@@ -104,6 +104,11 @@ void main() {
     expect(find.text('colorize'), findsOneWidget);
   });
 
+  testWidgets('paint button has an accessibility label', (tester) async {
+    await pumpApp(tester);
+    expect(find.bySemanticsLabel('Paint'), findsOneWidget);
+  });
+
   testWidgets('voice text goes into the chat input, Send shows YOU and VINCENT lines', (tester) async {
     final speech = await pumpApp(tester);
     await tester.tap(find.byKey(const Key('micButton')));

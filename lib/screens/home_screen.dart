@@ -355,19 +355,23 @@ class _HomeScreenState extends State<HomeScreen> {
             color: Palette.orange,
             shape: const CircleBorder(),
             elevation: 3,
-            child: InkWell(
-              key: const Key('paintButton'),
-              customBorder: const CircleBorder(),
-              onTap: _painting ? null : _paint,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: _painting
-                    ? const SizedBox(
-                        width: 22,
-                        height: 22,
-                        child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
-                      )
-                    : const Icon(Icons.brush, color: Colors.white, size: 22),
+            child: Semantics(
+              label: 'Paint',
+              button: true,
+              child: InkWell(
+                key: const Key('paintButton'),
+                customBorder: const CircleBorder(),
+                onTap: _painting ? null : _paint,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: _painting
+                      ? const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                        )
+                      : const Icon(Icons.brush, color: Colors.white, size: 22),
+                ),
               ),
             ),
           ),
