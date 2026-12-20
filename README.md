@@ -4,6 +4,22 @@ An Android app where you talk to **Vincent van Gogh**, let him write a painting 
 paint it with Stable Diffusion and send the painting to a cloud backend to get its
 resolution or a grayscale version.
 
+## Submission (EE471 Mini Project 4)
+
+| Part | Repository |
+|---|---|
+| Flutter app (this repo) | https://github.com/ozeryilmaz0/digi-vincent-flutter |
+| Backend 1 – local chat + image generation (Flask, SmolLM2, Stable Diffusion) | https://github.com/ozeryilmaz0/backend-local |
+| Backend 2 – cloud image service (Django, Docker, Azure VM, CI/CD, releases v1.0.0 / v1.1.0) | https://github.com/ozeryilmaz0/backend-cloud |
+
+Videos (in [`videos/`](videos/), no narration):
+
+| Video | Content |
+|---|---|
+| [MP4-demo.avi](videos/MP4-demo.avi) | App running on an Android emulator: voice input button, chat with Vincent, *Use as prompt*, painting, colorize → *Get resolution*, colorize → *Convert to grayscale*, Original/Grayscale toggle. The emulator has no real microphone, so the message is typed after the voice button is shown. |
+| [MP4-docker-logs.avi](videos/MP4-docker-logs.avi) | backend-cloud releases and workflow runs, then `docker ps` and `docker logs` of the container on the Azure VM, including the `[resolution]` and `[grayscale]` requests made in the demo. |
+| [MP4-code-explained.avi](videos/MP4-code-explained.avi) | 12-step code walkthrough: Backend 1 routes, Backend 2 views, Dockerfile, `release.config.js`, CI linting, CD deploy step, `speech_to_text`, http clients, colorize bottom sheet, AndroidManifest permissions. |
+
 ## Architecture
 
 ```
